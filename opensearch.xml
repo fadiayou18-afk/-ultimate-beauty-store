@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+    <ShortName>Ultimate Beauty Store</ShortName>
+    <Description>ابحث عن منتجات التجميل في متجر الجمال النهائي</Description>
+    <Url type="text/html" template="https://fadiayou18-afk.github.io/-ultimate-beauty-store/?search={searchTerms}"/>
+    <Image height="16" width="16" type="image/x-icon">https://fadiayou18-afk.github.io/-ultimate-beauty-store/favicon.ico</Image>
+    <Contact>fadiayou18-afk@github.com</Contact>
+    <Language>ar</Language>
+</OpenSearchDescription>
