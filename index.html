@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الجمال النهائي - Ultimate Beauty Store</title>
+    <link rel="search" type="application/opensearchdescription+xml" title="Ultimate Beauty Store" href="/opensearch.xml">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        #searchInput {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        #searchInput:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .search-btn {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .search-btn:hover {
+            background: #764ba2;
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .category-btn {
+            padding: 15px;
+            background: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            transition: all 0.3s;
+        }
+        
+        .category-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .results {
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .results.show {
+            display: block;
+        }
+        
+        .product-item {
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .product-item:hover {
+            background: #f0f0f0;
+            transform: translateX(-5px);
+        }
+        
+        .product-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .product-price {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .browser-info {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-size: 13px;
+            color: #555;
+        }
+        
+        .install-btn {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .install-btn:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">💄</div>
+            <h1>متجر الجمال النهائي</h1>
+            <p class="subtitle">Ultimate Beauty Store - ابحث عن أفضل منتجات التجميل</p>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="ابحث عن منتج..." />
+            <button class="search-btn" onclick="search()">بحث</button>
+        </div>
+        
+        <div class="categories">
+            <button class="category-btn" onclick="filterCategory('skincare')">😊 العناية بالبشرة</button>
+            <button class="category-btn" onclick="filterCategory('makeup')">💋 المكياج</button>
+            <button class="category-btn" onclick="filterCategory('hair')">💇 العناية بالشعر</button>
+            <button class="category-btn" onclick="filterCategory('perfume')">🌸 العطور</button>
+        </div>
+        
+        <div class="results" id="results"></div>
+        
+        <div class="browser-info">
+            <strong>💡 هل تريد إضافة المتجر إلى متصفحك؟</strong>
+            <p style="margin-top: 8px;">يمكنك البحث بسهولة عن المنتجات مباشرة من شريط البحث في متصفحك</p>
+            <button class="install-btn" onclick="addToSearchEngine()">إضافة متجر الجمال للبحث السريع</button>
+        </div>
+    </div>
+    
+    <script>
+        // منتجات المتجر
+        const products = [
+            { name: 'كريم العناية بالبشرة', category: 'skincare', price: '99 ر.س', id: 1 },
+            { name: 'قناع الوجه الطيني', category: 'skincare', price: '79 ر.س', id: 2 },
+            { name: 'سيروم فيتامين سي', category: 'skincare', price: '149 ر.س', id: 3 },
+            { name: 'أحمر شفاه فاخر', category: 'makeup', price: '89 ر.س', id: 4 },
+            { name: 'مسحوق الوجه', category: 'makeup', price: '69 ر.س', id: 5 },
+            { name: 'ظلال العيون', category: 'makeup', price: '59 ر.س', id: 6 },
+            { name: 'شامبو الشعر', category: 'hair', price: '45 ر.س', id: 7 },
+            { name: 'بلسم الشعر', category: 'hair', price: '45 ر.س', id: 8 },
+            { name: 'زيت الشعر الطبيعي', category: 'hair', price: '69 ر.س', id: 9 },
+            { name: 'عطر الورد', category: 'perfume', price: '199 ر.س', id: 10 },
+            { name: 'عطر العود', category: 'perfume', price: '249 ر.س', id: 11 },
+            { name: 'عطر الياسمين', category: 'perfume', price: '179 ر.س', id: 12 }
+        ];
+        
+        let currentCategory = null;
+        
+        // البحث عن المنتجات
+        function search() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (searchTerm.trim() === '') {
+                document.getElementById('results').classList.remove('show');
+                return;
+            }
+            
+            const filtered = products.filter(p => p.name.includes(searchTerm));
+            displayResults(filtered);
+        }
+        
+        // تصفية حسب الفئة
+        function filterCategory(category) {
+            currentCategory = category;
+            const filtered = products.filter(p => p.category === category);
+            document.getElementById('searchInput').value = '';
+            displayResults(filtered);
+        }
+        
+        // عرض النتائج
+        function displayResults(results) {
+            const resultsDiv = document.getElementById('results');
+            
+            if (results.length === 0) {
+                resultsDiv.innerHTML = '<p style="text-align: center; color: #999;">لم يتم العثور على منتجات</p>';
+            } else {
+                resultsDiv.innerHTML = results.map(product => `
+                    <div class="product-item" onclick="selectProduct(${product.id})">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">${product.price}</div>
+                    </div>
+                `).join('');
+            }
+            
+            resultsDiv.classList.add('show');
+        }
+        
+        // اختيار منتج
+        function selectProduct(id) {
+            const product = products.find(p => p.id === id);
+            alert(`تم اختيار: ${product.name}\nالسعر: ${product.price}`);
+        }
+        
+        // إضافة محرك البحث
+        function addToSearchEngine() {
+            if (window.navigator.registerSearchEngine) {
+                window.navigator.registerSearchEngine(
+                    'https://raw.githubusercontent.com/fadiayou18-afk/-ultimate-beauty-store/main/opensearch.xml'
+                );
+                alert('تم إضافة المتجر كمحرك بحث!');
+            } else {
+                // للمتصفحات الحديثة
+                const currentURL = window.location.href;
+                const engineURL = 'https://raw.githubusercontent.com/fadiayou18-afk/-ultimate-beauty-store/main/opensearch.xml';
+                
+                if (window.external && 'AddSearchProvider' in window.external) {
+                    window.external.AddSearchProvider(engineURL);
+                } else {
+                    const instructions = `
+تعليمات الإضافة:
+1. انسخ الرابط التالي:
+${engineURL}
+
+2. في متصفح Chrome:
+   - انقر على أيقونة البحث في شريط العنوان
+   - حدد "إدارة محركات البحث"
+   - أضف محرك بحث جديد
+
+3. في Firefox:
+   - انقر على أيقونة البحث
+   - اختر "إضافة محرك بحث"
+                    `;
+                    alert(instructions);
+                }
+            }
+        }
+        
+        // معالجة مفتاح Enter
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                search();
+            }
+        });
+    </script>
+</body>
+</html>
